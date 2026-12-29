@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#071324" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="چقدر" />
+  <title>چقدر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #071324;
+      --surface: #0d1f38;
+      --surface-2: #142c4d;
+      --border: rgba(125, 211, 252, 0.16);
+      --text: #f0f9ff;
+      --muted: #93b4d1;
+      --ice: #38bdf8;
+      --ice-bright: #7dd3fc;
+      --ice-deep: #0284c7;
+      --ok: #22c55e;
+      --danger: #f43f5e;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #0f294a 0%, var(--bg) 62%);
+      color: var(--text);
+      min-height: 100dvh;
+      padding-bottom: 96px;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(7, 19, 36, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ice-bright);
+    }
+
+    .app-header span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .summary-card .label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-card .value {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--ice);
+      color: var(--ice-bright);
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .service-card:active { transform: scale(0.99); }
+    .service-card:hover { border-color: rgba(125, 211, 252, 0.36); }
+
+    .service-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .service-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      color: var(--ice-bright);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .service-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .service-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .service-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .net-badge {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #7dd3fc;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+      direction: ltr;
+    }
+
+    .net-badge.neg {
+      color: #fda4af;
+      text-shadow: 0 0 14px rgba(244, 63, 94, 0.28);
+    }
+
+    .btn-x {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      background: rgba(244, 63, 94, 0.12);
+      color: #fda4af;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ACTIVE SERVICE TIMER VIEW */
+    .active-box {
+      background: linear-gradient(160deg, rgba(20, 44, 77, 0.95), rgba(10, 26, 48, 0.98));
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.18);
+    }
+
+    .active-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: var(--ice-bright);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ice-bright);
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .timer-display {
+      text-align: center;
+      margin: 14px 0 18px;
+    }
+
+    .timer-clock {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #e0f2fe;
+      direction: rtl;
+      text-shadow: 0 0 22px rgba(125, 211, 252, 0.38);
+      line-height: 1.5;
+    }
+
+    .timer-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mini-stat {
+      background: rgba(7, 19, 36, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .mini-stat .k { font-size: 0.7rem; color: var(--muted); }
+    .mini-stat .v { font-size: 0.88rem; font-weight: 800; margin-top: 4px; direction: ltr; }
+
+    .delta-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-plus {
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      padding: 14px;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    .btn-minus {
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      padding: 14px;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    .btn-finish {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      padding: 14px;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.35);
+    }
+
+    .events-box {
+      margin-top: 16px;
+      background: rgba(7, 19, 36, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .event-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 4px;
+      border-bottom: 1px solid rgba(125, 211, 252, 0.08);
+      font-size: 0.84rem;
+    }
+    .event-row:last-child { border-bottom: none; }
+
+    .date-group-title {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 14px 4px 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .expense-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .expense-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .cat-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+    .expense-title { font-size: 0.92rem; font-weight: 700; }
+    .expense-meta { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .expense-right { text-align: left; flex-shrink: 0; }
+    .expense-amount { font-size: 0.94rem; font-weight: 800; }
+    .btn-mini {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .btn-mini.delete { color: var(--danger); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .month-list {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: thin;
+    }
+
+    .month-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .month-btn.active {
+      border-color: var(--ice);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--ice-bright);
+    }
+
+    .month-detail {
+      background: rgba(7, 19, 36, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      line-height: 1.9;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: var(--surface-2);
+      color: var(--ice-bright);
+    }
+
+    .chart-wrap { width: 100%; overflow-x: auto; padding-bottom: 4px; }
+    .tooltip-box {
+      font-size: 0.78rem;
+      color: var(--ice-bright);
+      text-align: center;
+      min-height: 22px;
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    .bar-row { margin-bottom: 10px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; }
+    .bar-track { height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 32px 18px;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 74px;
+      background: rgba(13, 31, 56, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      height: 100%;
+      justify-content: center;
+    }
+
+    .nav-btn.active {
+      color: var(--ice-bright);
+      background: linear-gradient(to top, rgba(56, 189, 248, 0.14), transparent);
+    }
+
+    .fab-service {
+      position: fixed;
+      left: 20px;
+      bottom: 90px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+      font-size: 2rem;
+      line-height: 1;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.4);
+      cursor: pointer;
+      z-index: 28;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .fab-service.show { display: flex; }
+
+    .fab-mode {
+      position: fixed;
+      left: 20px;
+      bottom: 90px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid rgba(125, 211, 252, 0.55);
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+      font-size: 1.55rem;
+      line-height: 1;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.42);
+      cursor: pointer;
+      z-index: 29;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+    }
+    .fab-mode.show { display: flex; }
+    .fab-mode:active { transform: scale(0.94); }
+    .fab-mode.rest {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border-color: rgba(148, 163, 184, 0.45);
+      box-shadow: 0 8px 22px rgba(2, 6, 23, 0.72);
+    }
+
+    body.mode-driving {
+      background: radial-gradient(circle at top, #153a68 0%, #0a1b33 62%);
+    }
+    body.mode-rest {
+      background: radial-gradient(circle at top, #081221 0%, #020610 68%);
+    }
+    .active-box.driving-theme {
+      background: linear-gradient(160deg, rgba(28, 63, 108, 0.96), rgba(14, 36, 66, 0.98));
+      border-color: rgba(125, 211, 252, 0.5);
+      box-shadow: 0 18px 44px rgba(56, 189, 248, 0.22);
+    }
+    .active-box.rest-theme {
+      background: linear-gradient(160deg, rgba(10, 20, 36, 0.98), rgba(4, 9, 18, 0.99));
+      border-color: rgba(148, 163, 184, 0.25);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+    .ice-stat-card.wide {
+      grid-column: span 2;
+    }
+
+    /* MODE SWITCH FULLSCREEN ANIMATION OVERLAY */
+    .mode-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      pointer-events: auto;
+      cursor: pointer;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      opacity: 0;
+    }
+    .mode-overlay.show {
+      display: flex;
+      opacity: 1;
+      animation: modeOverlayIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes modeOverlayIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .mode-overlay.to-driving {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.34) 0%, rgba(14, 165, 233, 0.16) 45%, rgba(7, 19, 36, 0.88) 85%);
+    }
+    .mode-overlay.to-rest {
+      background:
+        radial-gradient(circle at 50% 48%, rgba(99, 102, 241, 0.24) 0%, rgba(15, 23, 42, 0.84) 55%, rgba(2, 6, 16, 0.96) 90%);
+    }
+
+    @keyframes modeOverlayLife {
+      0% { opacity: 0; }
+      18% { opacity: 1; }
+      72% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .mode-ring {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 2px solid rgba(125, 211, 252, 0.65);
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    .mode-overlay.to-rest .mode-ring {
+      border-color: rgba(165, 180, 252, 0.55);
+    }
+    .mode-overlay.show .mode-ring {
+      animation: ringExpand 1.6s ease-out infinite;
+    }
+    .mode-overlay.show .mode-ring.r2 {
+      animation-delay: 0.14s;
+    }
+    @keyframes ringExpand {
+      0% { transform: scale(0.35); opacity: 0.85; }
+      100% { transform: scale(3.4); opacity: 0; }
+    }
+
+    .mode-badge-wrap {
+      position: relative;
+      z-index: 2;
+      width: 108px;
+      height: 108px;
+      border-radius: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.3rem;
+      margin-bottom: 16px;
+    }
+    .mode-overlay.to-driving .mode-badge-wrap {
+      background: rgba(56, 189, 248, 0.2);
+      border: 2px solid #bae6fd;
+      box-shadow: 0 0 48px rgba(56, 189, 248, 0.58);
+    }
+    .mode-overlay.to-rest .mode-badge-wrap {
+      background: rgba(30, 41, 59, 0.82);
+      border: 2px solid rgba(165, 180, 252, 0.6);
+      box-shadow: 0 0 48px rgba(99, 102, 241, 0.42);
+    }
+    .mode-overlay.show .mode-badge-wrap {
+      animation: modeBadgePop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes modeBadgePop {
+      0% { transform: scale(0.35) rotate(-14deg); opacity: 0; }
+      45% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+      75% { transform: scale(0.98) rotate(-1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .mode-anim-title {
+      position: relative;
+      z-index: 2;
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .mode-overlay.to-driving .mode-anim-title {
+      color: #e0f2fe;
+      text-shadow: 0 0 24px rgba(56, 189, 248, 0.75);
+    }
+    .mode-overlay.to-rest .mode-anim-title {
+      color: #e2e8f0;
+      text-shadow: 0 0 24px rgba(129, 140, 248, 0.65);
+    }
+    .mode-overlay.show .mode-anim-title {
+      animation: modeTextSlide 0.65s ease-out 0.12s both;
+    }
+
+    .mode-anim-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 0.88rem;
+      margin-top: 6px;
+      color: rgba(226, 232, 240, 0.82);
+    }
+    .mode-overlay.show .mode-anim-sub {
+      animation: modeTextSlide 0.65s ease-out 0.22s both;
+    }
+
+    @keyframes modeTextSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mode-fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .fx-streak {
+      position: absolute;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.9), transparent);
+      animation: streakMove 0.75s linear infinite;
+    }
+    @keyframes streakMove {
+      0% { transform: translateX(120vw); opacity: 0; }
+      20% { opacity: 0.95; }
+      100% { transform: translateX(-120vw); opacity: 0; }
+    }
+
+    .fx-star {
+      position: absolute;
+      border-radius: 50%;
+      background: #e0e7ff;
+      box-shadow: 0 0 8px rgba(165, 180, 252, 0.9);
+      animation: starTwinkle 1.8s ease-in-out infinite;
+    }
+    @keyframes starTwinkle {
+      0% { transform: scale(0.2); opacity: 0; }
+      40% { transform: scale(1.25); opacity: 1; }
+      100% { transform: scale(0.6); opacity: 0; }
+    }
+
+    body.mode-driving,
+    body.mode-rest,
+    .active-box.driving-theme,
+    .active-box.rest-theme {
+      transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.76);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .sheet {
+      width: 100%;
+      max-width: 580px;
+      background: var(--surface);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 20px 18px 28px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet h3 { margin: 0 0 14px; font-size: 1.05rem; font-weight: 800; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .input, .select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--ice); }
+
+    .jalali-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1fr;
+      gap: 8px;
+    }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-btn.selected {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--ice);
+      color: var(--text);
+    }
+    .cat-btn.add-new {
+      border-style: dashed;
+      border-color: var(--ice);
+      color: var(--ice-bright);
+    }
+
+    .new-cat-box { display: none; gap: 8px; margin-top: 10px; }
+    .new-cat-box.open { display: flex; }
+
+    .btn-small-primary {
+      border: none;
+      background: var(--ice);
+      color: #071324;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 13px;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-outline {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 11px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+
+    .ice-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(56, 189, 248, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 78% 72%, rgba(14, 165, 233, 0.22) 0%, transparent 52%),
+        radial-gradient(circle at 50% 50%, rgba(125, 211, 252, 0.16) 0%, rgba(7, 19, 36, 0.96) 72%);
+      backdrop-filter: blur(16px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 28px 24px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .ice-overlay::before,
+    .ice-overlay::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      opacity: 0.65;
+      animation: auraFloat 6s ease-in-out infinite alternate;
+    }
+    .ice-overlay::before {
+      width: 280px;
+      height: 280px;
+      background: rgba(56, 189, 248, 0.25);
+      top: -60px;
+      right: -50px;
+    }
+    .ice-overlay::after {
+      width: 300px;
+      height: 300px;
+      background: rgba(2, 132, 199, 0.24);
+      bottom: -80px;
+      left: -60px;
+      animation-delay: -3s;
+    }
+    @keyframes auraFloat {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(18px, -14px) scale(1.08); }
+    }
+
+    .ice-overlay.show {
+      display: flex;
+      animation: iceFade 0.55s ease-out forwards;
+    }
+
+    @keyframes iceFade {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .ice-rank {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(186, 230, 253, 0.45);
+      padding: 6px 18px;
+      border-radius: 999px;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+      letter-spacing: 0.02em;
+      z-index: 2;
+      direction: ltr;
+    }
+
+    .ice-badge {
+      position: relative;
+      z-index: 2;
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      background: rgba(125, 211, 252, 0.16);
+      border: 2px solid #bae6fd;
+      box-shadow: 0 0 46px rgba(125, 211, 252, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin-bottom: 18px;
+      animation: popIce 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popIce {
+      0% { transform: scale(0.35) rotate(-18deg); opacity: 0; }
+      55% { transform: scale(1.12) rotate(5deg); opacity: 1; }
+      80% { transform: scale(0.97) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .ice-title {
+      position: relative;
+      z-index: 2;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #e0f2fe;
+      text-shadow: 0 0 24px rgba(125, 211, 252, 0.72);
+      animation: iceTextIn 0.8s ease-out 0.2s both;
+    }
+
+    .ice-stats {
+      position: relative;
+      z-index: 2;
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+      max-width: 360px;
+      animation: iceTextIn 0.85s ease-out 0.35s both;
+    }
+
+    .ice-stat-card {
+      background: rgba(7, 19, 36, 0.55);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      border-radius: 16px;
+      padding: 12px 10px;
+      backdrop-filter: blur(8px);
+    }
+    .ice-stat-card .k {
+      font-size: 0.74rem;
+      color: #93b4d1;
+      margin-bottom: 4px;
+    }
+    .ice-stat-card .v {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #e0f2fe;
+      direction: ltr;
+    }
+    .ice-stat-card .v.rtl {
+      direction: rtl;
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    .ice-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.78rem;
+      color: rgba(186, 230, 253, 0.72);
+      z-index: 2;
+      animation: iceTextIn 1s ease-out 0.6s both;
+    }
+
+    @keyframes iceTextIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div>
+      <h1>چقدر</h1>
+      <span>سرویس، خرج و تحلیل</span>
+    </div>
+    <span id="todayLabel"></span>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: SERVICE -->
+    <section id="tab-service" class="tab-page active">
+      <div id="serviceView"></div>
+    </section>
+
+    <!-- TAB 2: EXPENSE -->
+    <section id="tab-expense" class="tab-page">
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="label">امروز</div>
+          <div class="value" id="expToday">۰</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">این هفته</div>
+          <div class="value" id="expWeek">۰</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">این ماه</div>
+          <div class="value" id="expMonth">۰</div>
+        </div>
+      </div>
+      <div class="chips" id="expCatFilter"></div>
+      <div id="expenseList"></div>
+    </section>
+
+    <!-- TAB 3: ANALYTICS -->
+    <section id="tab-analytics" class="tab-page">
+      <div class="card">
+        <h2>تحلیل کل</h2>
+        <div class="summary-grid" style="margin-bottom:0;">
+          <div class="summary-card">
+            <div class="label">سرویس</div>
+            <div class="value" id="totalServiceNet">۰</div>
+          </div>
+          <div class="summary-card">
+            <div class="label">خرج</div>
+            <div class="value" id="totalStandaloneExp">۰</div>
+          </div>
+          <div class="summary-card">
+            <div class="label">برآیند</div>
+            <div class="value" id="totalOverallNet">۰</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>نمودار سرویس به سرویس</h2>
+        <div class="chart-wrap" id="serviceSeriesChartBox"></div>
+        <div class="tooltip-box" id="serviceSeriesTooltip">روی هر نقطه بزنید</div>
+      </div>
+
+      <div class="card">
+        <h2>گزارش ماهانه سرویس</h2>
+        <div class="month-list" id="serviceMonthButtons"></div>
+        <div class="month-detail" id="serviceMonthDetail">ماهی را انتخاب کنید</div>
+      </div>
+
+      <div class="card">
+        <h2>نمودار ماهانه</h2>
+        <div class="segmented" id="analyticsModeSeg">
+          <button data-mode="services" class="active">سرویس</button>
+          <button data-mode="expenses">خرج</button>
+          <button data-mode="overall">کل</button>
+        </div>
+        <div class="chips" id="analyticsCatFilter"></div>
+        <div class="chart-wrap" id="lineChartBox"></div>
+        <div class="tooltip-box" id="chartTooltip">روی هر نقطه بزنید</div>
+      </div>
+
+      <div class="card">
+        <h2>خرج سرویس</h2>
+        <div id="serviceCatBreakdown"></div>
+      </div>
+
+      <div class="card">
+        <h2>خرج</h2>
+        <div id="standaloneCatBreakdown"></div>
+      </div>
+    </section>
+  </main>
+
+  <button class="fab-service show" id="openStartServiceBtn" aria-label="شروع سرویس">+</button>
+  <button class="fab-mode" id="modeToggleBtn" aria-label="تغییر حالت حرکت و استراحت">🚛</button>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="service">
+      <span>⚡</span>
+      <span>سرویس</span>
+    </button>
+    <button class="nav-btn" data-tab="expense">
+      <span>💸</span>
+      <span>خرج</span>
+    </button>
+    <button class="nav-btn" data-tab="analytics">
+      <span>📈</span>
+      <span>تحلیل</span>
+    </button>
+  </nav>
+
+  <!-- START SERVICE MODAL -->
+  <div class="modal-backdrop" id="startServiceModal">
+    <div class="sheet">
+      <h3>شروع سرویس</h3>
+      <form id="startServiceForm">
+        <div class="field">
+          <label>درآمد اولیه</label>
+          <input type="text" inputmode="numeric" id="initialIncomeInput" class="input" required />
+        </div>
+        <div class="field">
+          <label>کیلومتر</label>
+          <input type="text" inputmode="numeric" id="startKmInput" class="input" required />
+        </div>
+        <button type="submit" class="btn-primary">شروع سرویس</button>
+        <button type="button" class="btn-outline" id="cancelStartServiceBtn">انصراف</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ACTIVE SERVICE ADD INCOME MODAL -->
+  <div class="modal-backdrop" id="addIncomeModal">
+    <div class="sheet">
+      <h3>افزودن درآمد</h3>
+      <form id="addIncomeForm">
+        <div class="field">
+          <label>مبلغ</label>
+          <input type="text" inputmode="numeric" id="extraIncomeInput" class="input" required />
+        </div>
+        <button type="submit" class="btn-primary">ثبت +</button>
+        <button type="button" class="btn-outline" id="cancelIncomeBtn">انصراف</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EXPENSE MODAL (JALALI DATE PICKER) -->
+  <div class="modal-backdrop" id="expenseModal">
+    <div class="sheet">
+      <h3 id="expenseModalTitle">ثبت خرج</h3>
+      <form id="expenseForm">
+        <input type="hidden" id="expenseTarget" value="standalone" />
+        <div class="field">
+          <label>مبلغ</label>
+          <input type="text" inputmode="numeric" id="expAmountInput" class="input" required />
+        </div>
+        <div class="field">
+          <label>بابت</label>
+          <input type="text" id="expTitleInput" class="input" required />
+        </div>
+        <div class="field">
+          <label>تاریخ</label>
+          <div class="jalali-row">
+            <select id="jDaySelect" class="select"></select>
+            <select id="jMonthSelect" class="select"></select>
+            <select id="jYearSelect" class="select"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>نوع</label>
+          <div class="cat-grid" id="expCatSelector"></div>
+          <div class="new-cat-box" id="newCatBox">
+            <input type="text" id="newCatInput" class="input" />
+            <button type="button" class="btn-small-primary" id="saveNewCatBtn">افزودن</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">ذخیره</button>
+        <button type="button" class="btn-outline" id="cancelExpenseBtn">انصراف</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SERVICE SUMMARY MODAL -->
+  <div class="modal-backdrop" id="summaryModal">
+    <div class="sheet">
+      <h3 id="summaryTitle">خلاصه سرویس</h3>
+      <div id="summaryBody" style="font-size:0.9rem;line-height:1.9;"></div>
+      <button type="button" class="btn-outline" id="closeSummaryBtn">بستن</button>
+    </div>
+  </div>
+
+  <!-- FINISH SERVICE MODAL (END KM) -->
+  <div class="modal-backdrop" id="finishServiceModal">
+    <div class="sheet">
+      <h3>پایان سرویس</h3>
+      <form id="finishServiceForm">
+        <div class="field">
+          <label>کیلومتر پایان</label>
+          <input type="text" inputmode="numeric" id="endKmInput" class="input" required />
+        </div>
+        <div id="startKmHint" style="font-size:0.78rem;color:var(--muted);margin:-4px 0 12px;"></div>
+        <button type="submit" class="btn-primary">❄️ ثبت و پایان</button>
+        <button type="button" class="btn-outline" id="cancelFinishServiceBtn">انصراف</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ICE CELEBRATION OVERLAY (click to dismiss) -->
+  <div class="ice-overlay" id="iceOverlay">
+    <div class="ice-rank" id="iceRankBadge">#۱</div>
+    <div class="ice-badge">❄️</div>
+    <div class="ice-title">سرویس تمام شد</div>
+    <div class="ice-stats">
+      <div class="ice-stat-card">
+        <div class="k">برآیند</div>
+        <div class="v" id="iceNetText">۰</div>
+      </div>
+      <div class="ice-stat-card">
+        <div class="k">کیلومتر</div>
+        <div class="v" id="iceKmText">۰</div>
+      </div>
+      <div class="ice-stat-card">
+        <div class="k">زمان کل</div>
+        <div class="v rtl" id="iceTimeText">۰</div>
+      </div>
+      <div class="ice-stat-card">
+        <div class="k">زمان حرکت</div>
+        <div class="v rtl" id="iceDriveTimeText">۰</div>
+      </div>
+      <div class="ice-stat-card wide">
+        <div class="k" style="direction:ltr;">per</div>
+        <div class="v" id="icePerText" style="font-size:0.9rem;line-height:1.45;">—</div>
+      </div>
+    </div>
+    <div class="ice-hint">برای بستن روی صفحه بزنید</div>
+  </div>
+
+  <!-- MODE SWITCH OVERLAY -->
+  <div class="mode-overlay" id="modeOverlay">
+    <div class="mode-fx-layer" id="modeFxLayer"></div>
+    <div class="mode-ring"></div>
+    <div class="mode-ring r2"></div>
+    <div class="mode-badge-wrap" id="modeOverlayIcon">🚛</div>
+    <div class="mode-anim-title" id="modeOverlayTitle">حالت حرکت</div>
+    <div class="mode-anim-sub" id="modeOverlaySub">تایمر حرکت فعال شد</div>
+    <div class="ice-hint">برای بستن روی صفحه بزنید</div>
+  </div>
+
+  <script>
+    const KEY_SERVICES = 'cheghadr_services_v3';
+    const KEY_EXPENSES = 'cheghadr_expenses_v3';
+    const KEY_SERVICE_CATS = 'cheghadr_service_cats_v3';
+    const KEY_EXPENSE_CATS = 'cheghadr_expense_cats_v3';
+
+    const PALETTE = ['#38bdf8', '#22c55e', '#a855f7', '#ec4899', '#14b8a6', '#f59e0b', '#fb7185', '#60a5fa'];
+    const PERSIAN_MONTHS = ['', 'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+
+    let services = JSON.parse(localStorage.getItem(KEY_SERVICES) || '[]');
+    let expenses = JSON.parse(localStorage.getItem(KEY_EXPENSES) || '[]');
+    let serviceCats = JSON.parse(localStorage.getItem(KEY_SERVICE_CATS) || '[]');
+    let expenseCats = JSON.parse(localStorage.getItem(KEY_EXPENSE_CATS) || '[]');
+
+    let currentTab = 'service';
+    let modalTarget = 'standalone';
+    let expFilter = 'همه';
+    let analyticsFilter = 'همه';
+    let analyticsMode = 'services';
+    let selectedMonthKey = null;
+    let selectedServiceCat = serviceCats[0]?.id || '';
+    let selectedExpenseCat = expenseCats[0]?.id || '';
+    let timerInterval = null;
+
+    const toFaNum = (n) => Number(n || 0).toLocaleString('fa-IR');
+
+    function getCatsForTarget(target) {
+      return target === 'service' ? serviceCats : expenseCats;
+    }
+    function getSelectedCatForTarget(target) {
+      return target === 'service' ? selectedServiceCat : selectedExpenseCat;
+    }
+    function setSelectedCatForTarget(target, val) {
+      if (target === 'service') selectedServiceCat = val;
+      else selectedExpenseCat = val;
+    }
+    function getColor(target, id) {
+      return getCatsForTarget(target).find(c => c.id === id)?.color || '#38bdf8';
+    }
+
+    function formatMillionsBadge(val) {
+      const n = Number(val || 0);
+      const sign = n < 0 ? '-' : '';
+      const abs = Math.abs(n);
+      if (abs >= 1_000_000) {
+        const tenths = Math.round(abs / 100_000);
+        const whole = Math.floor(tenths / 10);
+        const frac = tenths % 10;
+        return frac === 0 ? `${sign}${whole}m` : `${sign}${whole}/${frac}m`;
+      }
+      if (abs >= 100_000) {
+        const tenths = Math.round(abs / 100_000);
+        return tenths === 10 ? `${sign}1m` : `${sign}0/${tenths}m`;
+      }
+      if (abs >= 1_000) return `${sign}${Math.round(abs / 1_000)}k`;
+      return `${sign}${abs}`;
+    }
+
+    // Accurate Jalali <-> Gregorian conversion
+    function div(a, b) { return ~~(a / b); }
+    function mod(a, b) { return a - Math.floor(a / b) * b; }
+    function jalCal(jy) {
+      const breaks = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+      const bl = breaks.length;
+      const gy = jy + 621;
+      let leapJ = -14, jp = breaks[0], jump, jm, n, i;
+      for (i = 1; i < bl; i += 1) {
+        jm = breaks[i]; jump = jm - jp;
+        if (jy < jm) break;
+        leapJ = leapJ + div(jump, 33) * 8 + div(mod(jump, 33), 4);
+        jp = jm;
+      }
+      n = jy - jp;
+      leapJ = leapJ + div(n, 33) * 8 + div(mod(n, 33) + 3, 4);
+      if (mod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+      const leapG = div(gy, 4) - div((div(gy, 100) + 1) * 3, 4) - 150;
+      const march = 20 + leapJ - leapG;
+      if (jump - n < 6) n = n - jump + div(jump + 4, 33) * 33;
+      let leap = mod(mod(n + 1, 33) - 1, 4);
+      if (leap === -1) leap = 4;
+      return { leap, gy, march };
+    }
+    function g2d(gy, gm, gd) {
+      let d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4) + div(153 * mod(gm + 9, 12) + 2, 5) + gd - 34840408;
+      d = d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752;
+      return d;
+    }
+    function d2g(jdn) {
+      let j = 4 * jdn + 139361631;
+      j = j + div(div(4 * jdn + 183184209, 146097) * 3, 4) * 4 - 3908;
+      const i = div(mod(j, 1461), 4) * 5 + 308;
+      const gd = div(mod(i, 153), 5) + 1;
+      const gm = mod(div(i, 153), 12) + 1;
+      const gy = div(j, 1461) - 100100 + div(8 - gm, 6);
+      return { gy, gm, gd };
+    }
+    function j2d(jy, jm, jd) {
+      const r = jalCal(jy);
+      return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - div(jm, 7) * (jm - 7) + jd - 1;
+    }
+    function d2j(jdn) {
+      const gy = d2g(jdn).gy;
+      let jy = gy - 621;
+      const r = jalCal(jy);
+      const jdn1F = g2d(gy, 3, r.march);
+      let k = jdn - jdn1F, jm, jd;
+      if (k >= 0) {
+        if (k <= 185) { jm = 1 + div(k, 31); jd = mod(k, 31) + 1; return { jy, jm, jd }; }
+        k -= 186;
+      } else {
+        jy -= 1; k += 179;
+        if (jalCal(jy).leap === 1) k += 1;
+      }
+      jm = 7 + div(k, 30); jd = mod(k, 30) + 1;
+      return { jy, jm, jd };
+    }
+    function jalaliMonthDays(jy, jm) {
+      if (jm <= 6) return 31;
+      if (jm <= 11) return 30;
+      return jalCal(jy).leap === 0 ? 30 : 29;
+    }
+    function jalaliToISO(jy, jm, jd) {
+      const g = d2g(j2d(jy, jm, jd));
+      return `${g.gy}-${String(g.gm).padStart(2, '0')}-${String(g.gd).padStart(2, '0')}`;
+    }
+    function isoToJalali(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return d2j(g2d(y, m, d));
+    }
+    function tsToJalali(ts) {
+      const dt = new Date(ts);
+      return d2j(g2d(dt.getFullYear(), dt.getMonth() + 1, dt.getDate()));
+    }
+    function jalaliMonthStartTs(jy, jm) {
+      const g = d2g(j2d(jy, jm, 1));
+      return new Date(g.gy, g.gm - 1, g.gd, 0, 0, 0, 0).getTime();
+    }
+    function jalaliMonthEndTs(jy, jm) {
+      const days = jalaliMonthDays(jy, jm);
+      const g = d2g(j2d(jy, jm, days));
+      return new Date(g.gy, g.gm - 1, g.gd, 23, 59, 59, 999).getTime();
+    }
+
+    function getDominantServiceMonth(s) {
+      const start = s.startTs;
+      const end = Math.max(s.endTs || Date.now(), start + 1000);
+      const startJ = tsToJalali(start);
+      const endJ = tsToJalali(end);
+      let curY = startJ.jy, curM = startJ.jm;
+      let bestKey = `${curY}-${String(curM).padStart(2, '0')}`;
+      let bestOverlap = -1;
+      let bestMeta = { jy: curY, jm: curM };
+      let guard = 0;
+      while (guard < 60) {
+        const mStart = jalaliMonthStartTs(curY, curM);
+        const mEnd = jalaliMonthEndTs(curY, curM);
+        const overlap = Math.max(0, Math.min(end, mEnd) - Math.max(start, mStart));
+        const key = `${curY}-${String(curM).padStart(2, '0')}`;
+        if (overlap > bestOverlap) { bestOverlap = overlap; bestKey = key; bestMeta = { jy: curY, jm: curM }; }
+        if (curY === endJ.jy && curM === endJ.jm) break;
+        curM += 1;
+        if (curM > 12) { curM = 1; curY += 1; }
+        guard += 1;
+      }
+      return { key: bestKey, ...bestMeta };
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const tz = d.getTimezoneOffset() * 60000;
+      return new Date(d - tz).toISOString().slice(0, 10);
+    }
+
+    function formatFaDate(iso) {
+      const j = isoToJalali(iso);
+      return `${toFaNum(j.jd)} ${PERSIAN_MONTHS[j.jm]} ${toFaNum(j.jy)}`;
+    }
+
+    function formatFaTime(ts) {
+      return new Date(ts).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatClock24(ts) {
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function getServiceDayNum(startTs, eventTs) {
+      const s = new Date(startTs);
+      const e = new Date(eventTs);
+      const sMid = new Date(s.getFullYear(), s.getMonth(), s.getDate()).getTime();
+      const eMid = new Date(e.getFullYear(), e.getMonth(), e.getDate()).getTime();
+      return Math.max(1, Math.floor((eMid - sMid) / 86400000) + 1);
+    }
+
+    function calcDrivingMs(s) {
+      if (!s) return 0;
+      const base = typeof s.drivingMs === 'number'
+        ? s.drivingMs
+        : (s.status === 'closed' ? Math.max(0, (s.endTs || s.startTs) - s.startTs) : 0);
+      if (s.status === 'active' && (s.mode || 'driving') === 'driving') {
+        const since = s.modeStartedAt || s.startTs;
+        return base + Math.max(0, Date.now() - since);
+      }
+      return base;
+    }
+
+    function getSaturdayStart(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d, 12, 0, 0);
+      const diff = (dt.getDay() + 1) % 7;
+      dt.setDate(dt.getDate() - diff);
+      dt.setHours(0, 0, 0, 0);
+      return dt;
+    }
+
+    function saveAll() {
+      localStorage.setItem(KEY_SERVICES, JSON.stringify(services));
+      localStorage.setItem(KEY_EXPENSES, JSON.stringify(expenses));
+      localStorage.setItem(KEY_SERVICE_CATS, JSON.stringify(serviceCats));
+      localStorage.setItem(KEY_EXPENSE_CATS, JSON.stringify(expenseCats));
+    }
+
+    function calcServiceNet(s) {
+      const inc = (s.incomes || []).reduce((a, b) => a + b.amount, 0);
+      const exp = (s.expenses || []).reduce((a, b) => a + b.amount, 0);
+      return inc - exp;
+    }
+
+    function formatDuration(ms) {
+      const totalMin = Math.max(0, Math.floor(ms / 60000));
+      const days = Math.floor(totalMin / (60 * 24));
+      const hours = Math.floor((totalMin % (60 * 24)) / 60);
+      const mins = totalMin % 60;
+      return `${toFaNum(days)} روز و ${toFaNum(hours)} ساعت و ${toFaNum(mins)} دقیقه`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    const nowJ = isoToJalali(todayISO());
+    document.getElementById('todayLabel').textContent = `${toFaNum(nowJ.jd)} ${PERSIAN_MONTHS[nowJ.jm]} ${toFaNum(nowJ.jy)}`;
+
+    // Jalali Picker
+    const ySel = document.getElementById('jYearSelect');
+    const mSel = document.getElementById('jMonthSelect');
+    const dSel = document.getElementById('jDaySelect');
+
+    function initJalaliPicker(iso) {
+      const j = isoToJalali(iso);
+      ySel.innerHTML = '';
+      for (let y = nowJ.jy - 5; y <= nowJ.jy + 1; y++) {
+        const opt = document.createElement('option');
+        opt.value = y; opt.textContent = toFaNum(y);
+        if (y === j.jy) opt.selected = true;
+        ySel.appendChild(opt);
+      }
+      mSel.innerHTML = '';
+      for (let m = 1; m <= 12; m++) {
+        const opt = document.createElement('option');
+        opt.value = m; opt.textContent = PERSIAN_MONTHS[m];
+        if (m === j.jm) opt.selected = true;
+        mSel.appendChild(opt);
+      }
+      rebuildJalaliDays(j.jd);
+    }
+    function rebuildJalaliDays(preferredDay) {
+      const jy = Number(ySel.value);
+      const jm = Number(mSel.value);
+      const maxD = jalaliMonthDays(jy, jm);
+      const curD = Math.min(preferredDay || Number(dSel.value) || 1, maxD);
+      dSel.innerHTML = '';
+      for (let d = 1; d <= maxD; d++) {
+        const opt = document.createElement('option');
+        opt.value = d; opt.textContent = toFaNum(d);
+        if (d === curD) opt.selected = true;
+        dSel.appendChild(opt);
+      }
+    }
+    ySel.addEventListener('change', () => rebuildJalaliDays());
+    mSel.addEventListener('change', () => rebuildJalaliDays());
+
+    // Tabs
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.tab-page').forEach(p => p.classList.toggle('active', p.id === 'tab-' + currentTab));
+        updateFab();
+        if (currentTab === 'service') renderServiceTab();
+        if (currentTab === 'expense') renderExpenseTab();
+        if (currentTab === 'analytics') renderAnalyticsTab();
+      });
+    });
+
+    function updateFab() {
+      const active = services.find(s => s.status === 'active');
+      const startBtn = document.getElementById('openStartServiceBtn');
+      const modeBtn = document.getElementById('modeToggleBtn');
+      if (startBtn) startBtn.classList.toggle('show', currentTab === 'service' && !active);
+      if (modeBtn) {
+        const showMode = currentTab === 'service' && !!active;
+        modeBtn.classList.toggle('show', showMode);
+        if (active) {
+          const isRest = active.mode === 'rest';
+          modeBtn.classList.toggle('rest', isRest);
+          modeBtn.textContent = isRest ? '🌙' : '🚛';
+          modeBtn.setAttribute('aria-label', isRest ? 'حالت استراحت (برای تغییر به حرکت بزنید)' : 'حالت حرکت (برای تغییر به استراحت بزنید)');
+        }
+      }
+      if (active) {
+        const isRest = active.mode === 'rest';
+        document.body.classList.toggle('mode-rest', isRest);
+        document.body.classList.toggle('mode-driving', !isRest);
+      } else {
+        document.body.classList.remove('mode-rest', 'mode-driving');
+      }
+    }
+
+    const modeOverlayEl = document.getElementById('modeOverlay');
+    if (modeOverlayEl) {
+      modeOverlayEl.addEventListener('click', () => {
+        modeOverlayEl.classList.remove('show');
+      });
+    }
+
+    function showModeSwitchAnimation(newMode) {
+      const overlay = document.getElementById('modeOverlay');
+      const fx = document.getElementById('modeFxLayer');
+      const icon = document.getElementById('modeOverlayIcon');
+      const title = document.getElementById('modeOverlayTitle');
+      const sub = document.getElementById('modeOverlaySub');
+      if (!overlay || !fx) return;
+
+      overlay.classList.remove('show', 'to-driving', 'to-rest');
+      fx.innerHTML = '';
+
+      if (newMode === 'driving') {
+        overlay.classList.add('to-driving');
+        icon.textContent = '🚛';
+        title.textContent = 'حالت حرکت';
+        sub.textContent = 'زمان حرکت در حال ثبت است';
+        for (let i = 0; i < 16; i++) {
+          const s = document.createElement('div');
+          s.className = 'fx-streak';
+          s.style.top = (8 + Math.random() * 84) + '%';
+          s.style.width = (50 + Math.random() * 90) + 'px';
+          s.style.animationDelay = (Math.random() * 0.65) + 's';
+          s.style.animationDuration = (0.55 + Math.random() * 0.45) + 's';
+          fx.appendChild(s);
+        }
+      } else {
+        overlay.classList.add('to-rest');
+        icon.textContent = '🌙';
+        title.textContent = 'حالت استراحت';
+        sub.textContent = 'تایمر حرکت متوقف شد';
+        for (let i = 0; i < 24; i++) {
+          const st = document.createElement('div');
+          st.className = 'fx-star';
+          const sz = 2.5 + Math.random() * 5;
+          st.style.width = sz + 'px';
+          st.style.height = sz + 'px';
+          st.style.top = (6 + Math.random() * 88) + '%';
+          st.style.left = (6 + Math.random() * 88) + '%';
+          st.style.animationDelay = (Math.random() * 1.1) + 's';
+          fx.appendChild(st);
+        }
+      }
+
+      void overlay.offsetWidth;
+      overlay.classList.add('show');
+    }
+
+    document.getElementById('modeToggleBtn').addEventListener('click', () => {
+      const active = services.find(s => s.status === 'active');
+      if (!active) return;
+      const now = Date.now();
+      const curMode = active.mode || 'driving';
+      if (typeof active.drivingMs !== 'number') active.drivingMs = 0;
+      if (curMode === 'driving') {
+        active.drivingMs += Math.max(0, now - (active.modeStartedAt || active.startTs));
+        active.mode = 'rest';
+      } else {
+        active.mode = 'driving';
+      }
+      active.modeStartedAt = now;
+      saveAll();
+      renderServiceTab();
+      showModeSwitchAnimation(active.mode);
+    });
+
+    ['initialIncomeInput', 'extraIncomeInput', 'expAmountInput', 'startKmInput', 'endKmInput'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        const raw = el.value.replace(/[^\d]/g, '');
+        el.value = raw ? Number(raw).toLocaleString('en-US') : '';
+      });
+    });
+
+    // SERVICE TAB
+    function renderServiceTab() {
+      updateFab();
+      const active = services.find(s => s.status === 'active');
+      const box = document.getElementById('serviceView');
+
+      if (active) {
+        const incSum = (active.incomes || []).reduce((a, b) => a + b.amount, 0);
+        const expSum = (active.expenses || []).reduce((a, b) => a + b.amount, 0);
+        const net = incSum - expSum;
+        const elapsed = Date.now() - active.startTs;
+        const drivingElapsed = calcDrivingMs(active);
+        const isRest = active.mode === 'rest';
+
+        const events = [
+          ...(active.incomes || []).map(x => ({ ...x, kind: 'income' })),
+          ...(active.expenses || []).map(x => ({ ...x, kind: 'expense' })),
+        ].sort((a, b) => b.ts - a.ts);
+
+        box.innerHTML = `
+          <div class="active-box ${isRest ? 'rest-theme' : 'driving-theme'}">
+            <div class="active-top">
+              <span class="live-pill"><span class="live-dot"></span>${isRest ? '🌙 در حال استراحت' : '🚛 در حال حرکت'}</span>
+              <span style="font-size:0.78rem;color:var(--muted);">${formatFaDate(active.startDate)}${active.startKm != null ? ' · ' + toFaNum(active.startKm) + ' km' : ''}</span>
+            </div>
+            <div class="timer-display">
+              <div class="timer-clock" id="liveClock">${formatDuration(elapsed)}</div>
+              <div class="timer-caption">کل سرویس</div>
+              <div class="timer-clock" id="liveDriveClock" style="font-size:1.12rem;margin-top:10px;color:#7dd3fc;">${formatDuration(drivingElapsed)}</div>
+              <div class="timer-caption">مدت حرکت 🚛</div>
+            </div>
+            <div class="mini-stats">
+              <div class="mini-stat"><div class="k">درآمد</div><div class="v" style="color:#86efac;">${toFaNum(incSum)}</div></div>
+              <div class="mini-stat"><div class="k">خرج</div><div class="v" style="color:#fda4af;">${toFaNum(expSum)}</div></div>
+              <div class="mini-stat"><div class="k">برآیند</div><div class="v" style="color:#7dd3fc;">${formatMillionsBadge(net)}</div></div>
+            </div>
+            <div class="delta-actions">
+              <button class="btn-plus" id="activePlusBtn">+ درآمد</button>
+              <button class="btn-minus" id="activeMinusBtn">- خرج</button>
+            </div>
+            <button class="btn-finish" id="finishServiceBtn">❄️ پایان سرویس</button>
+            <div class="events-box">
+              ${events.length === 0 ? '<div style="font-size:0.8rem;color:var(--muted);">خالی</div>' : events.map(ev => `
+                <div class="event-row">
+                  <span>${ev.kind === 'income' ? '+' : escapeHtml(ev.title || '')} <small style="color:var(--muted);direction:ltr;display:inline-block;">D${getServiceDayNum(active.startTs, ev.ts)} · ${formatClock24(ev.ts)}</small></span>
+                  <strong style="color:${ev.kind === 'income' ? '#86efac' : '#fda4af'};">${toFaNum(ev.amount)}</strong>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        document.getElementById('activePlusBtn').onclick = () => {
+          document.getElementById('extraIncomeInput').value = '';
+          document.getElementById('addIncomeModal').classList.add('open');
+        };
+        document.getElementById('activeMinusBtn').onclick = () => openExpenseModal('service');
+        document.getElementById('finishServiceBtn').onclick = finishActiveService;
+
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          const clk = document.getElementById('liveClock');
+          if (clk) clk.textContent = formatDuration(Date.now() - active.startTs);
+          const dClk = document.getElementById('liveDriveClock');
+          if (dClk) dClk.textContent = formatDuration(calcDrivingMs(active));
+        }, 1000);
+        return;
+      }
+
+      clearInterval(timerInterval);
+      const closed = services.filter(s => s.status === 'closed').sort((a, b) => b.startTs - a.startTs);
+
+      if (closed.length === 0) {
+        box.innerHTML = `<div class="empty-state"><h3 style="color:var(--text);margin:0 0 8px;">خالی</h3><p>دکمه <strong>+</strong> را بزنید.</p></div>`;
+        return;
+      }
+
+      box.innerHTML = closed.map((s, idx) => {
+        const num = closed.length - idx;
+        const net = calcServiceNet(s);
+        const dur = formatDuration((s.endTs || s.startTs) - s.startTs);
+        const driveDur = formatDuration(calcDrivingMs(s));
+        return `
+          <div class="service-card" data-open-summary="${s.id}">
+            <div class="service-right">
+              <div class="service-num">#${toFaNum(num)}</div>
+              <div>
+                <div class="service-title">سرویس ${toFaNum(num)}</div>
+                <div class="service-sub">${formatFaDate(s.startDate)} · کل: ${dur} · حرکت: ${driveDur}${s.distanceKm != null ? ' · ' + toFaNum(s.distanceKm) + ' km' : ''}</div>
+              </div>
+            </div>
+            <div class="service-left">
+              <div class="net-badge ${net < 0 ? 'neg' : ''}">${formatMillionsBadge(net)}</div>
+              <button class="btn-x" data-del-service="${s.id}">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      box.querySelectorAll('[data-open-summary]').forEach(card => {
+        card.onclick = (e) => {
+          if (e.target.closest('[data-del-service]')) return;
+          openServiceSummary(Number(card.dataset.openSummary));
+        };
+      });
+
+      box.querySelectorAll('[data-del-service]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const id = Number(btn.dataset.delService);
+          if (confirm('حذف شود؟')) {
+            services = services.filter(s => s.id !== id);
+            saveAll();
+            renderServiceTab();
+          }
+        };
+      });
+    }
+
+    function openServiceSummary(id) {
+      const s = services.find(x => x.id === id);
+      if (!s) return;
+      const inc = (s.incomes || []).reduce((a, b) => a + b.amount, 0);
+      const exp = (s.expenses || []).reduce((a, b) => a + b.amount, 0);
+      const net = inc - exp;
+
+      document.getElementById('summaryTitle').textContent = 'خلاصه سرویس';
+      document.getElementById('summaryBody').innerHTML = `
+        <div><strong>تاریخ:</strong> ${formatFaDate(s.startDate)}</div>
+        <div><strong>مدت کل:</strong> ${formatDuration((s.endTs || s.startTs) - s.startTs)}</div>
+        <div><strong>مدت حرکت:</strong> ${formatDuration(calcDrivingMs(s))}</div>
+        ${s.distanceKm != null ? `<div><strong>کیلومتر:</strong> ${toFaNum(s.distanceKm)} km</div>` : ''}
+        <div><strong>درآمد:</strong> <span style="color:#86efac;">${toFaNum(inc)}</span></div>
+        <div><strong>خرج:</strong> <span style="color:#fda4af;">${toFaNum(exp)}</span></div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;" />
+        ${(s.expenses || []).map(e => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;gap:8px;">
+            <span>${escapeHtml(e.title)} <small style="color:var(--muted);">${escapeHtml(e.category || '')}</small> <small style="color:var(--ice-bright);direction:ltr;display:inline-block;margin-right:4px;">D${getServiceDayNum(s.startTs, e.ts)} · ${formatClock24(e.ts)}</small></span>
+            <span>${toFaNum(e.amount)}</span>
+          </div>
+        `).join('')}
+        <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;" />
+        <div style="font-size:1rem;font-weight:900;color:#7dd3fc;">برآیند: ${formatMillionsBadge(net)}</div>
+      `;
+      document.getElementById('summaryModal').classList.add('open');
+    }
+    document.getElementById('closeSummaryBtn').onclick = () => document.getElementById('summaryModal').classList.remove('open');
+
+    const startModal = document.getElementById('startServiceModal');
+    document.getElementById('openStartServiceBtn').onclick = () => {
+      document.getElementById('initialIncomeInput').value = '';
+      document.getElementById('startKmInput').value = '';
+      startModal.classList.add('open');
+    };
+    document.getElementById('cancelStartServiceBtn').onclick = () => startModal.classList.remove('open');
+
+    document.getElementById('startServiceForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amount = Number(document.getElementById('initialIncomeInput').value.replace(/[^\d]/g, ''));
+      const startKm = Number(document.getElementById('startKmInput').value.replace(/[^\d]/g, ''));
+      if (!amount || isNaN(startKm)) return;
+      const now = Date.now();
+      services.push({
+        id: now, status: 'active', startTs: now, startDate: todayISO(),
+        startKm: startKm,
+        mode: 'driving', drivingMs: 0, modeStartedAt: now,
+        incomes: [{ id: now + 1, amount, ts: now }], expenses: []
+      });
+      saveAll();
+      startModal.classList.remove('open');
+      renderServiceTab();
+    });
+
+    const incomeModal = document.getElementById('addIncomeModal');
+    document.getElementById('cancelIncomeBtn').onclick = () => incomeModal.classList.remove('open');
+    document.getElementById('addIncomeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amount = Number(document.getElementById('extraIncomeInput').value.replace(/[^\d]/g, ''));
+      const active = services.find(s => s.status === 'active');
+      if (!amount || !active) return;
+      active.incomes.push({ id: Date.now(), amount, ts: Date.now() });
+      saveAll();
+      incomeModal.classList.remove('open');
+      renderServiceTab();
+    });
+
+    const finishModal = document.getElementById('finishServiceModal');
+    const iceOverlay = document.getElementById('iceOverlay');
+
+    iceOverlay.onclick = () => {
+      iceOverlay.classList.remove('show');
+    };
+
+    document.getElementById('cancelFinishServiceBtn').onclick = () => {
+      finishModal.classList.remove('open');
+    };
+
+    function finishActiveService() {
+      const active = services.find(s => s.status === 'active');
+      if (!active) return;
+      document.getElementById('endKmInput').value = '';
+      const hint = document.getElementById('startKmHint');
+      hint.textContent = active.startKm != null ? `کیلومتر شروع: ${toFaNum(active.startKm)}` : '';
+      finishModal.classList.add('open');
+    }
+
+    document.getElementById('finishServiceForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const active = services.find(s => s.status === 'active');
+      if (!active) return;
+      const endKm = Number(document.getElementById('endKmInput').value.replace(/[^\d]/g, ''));
+      if (isNaN(endKm)) return;
+      if (active.startKm != null && endKm < active.startKm) {
+        const hint = document.getElementById('startKmHint');
+        const endInput = document.getElementById('endKmInput');
+        if (hint) {
+          hint.textContent = `کیلومتر پایان نمی‌تواند کمتر از کیلومتر شروع (${toFaNum(active.startKm)}) باشد.`;
+          hint.style.color = '#fda4af';
+        }
+        if (endInput) endInput.focus();
+        return;
+      }
+
+      const finishNow = Date.now();
+      if (typeof active.drivingMs !== 'number') active.drivingMs = 0;
+      if ((active.mode || 'driving') === 'driving') {
+        active.drivingMs += Math.max(0, finishNow - (active.modeStartedAt || active.startTs));
+      }
+      active.status = 'closed';
+      active.endTs = finishNow;
+      active.endKm = endKm;
+      active.distanceKm = active.startKm != null ? Math.max(0, endKm - active.startKm) : endKm;
+
+      const net = calcServiceNet(active);
+      // Rank among all closed services sorted descending by net
+      const closedSorted = services
+        .filter(s => s.status === 'closed')
+        .sort((a, b) => calcServiceNet(b) - calcServiceNet(a));
+      const rank = closedSorted.findIndex(s => s.id === active.id) + 1;
+
+      saveAll();
+      finishModal.classList.remove('open');
+      renderServiceTab();
+
+      const fmt2 = (val) => Number(val).toLocaleString('fa-IR', { maximumFractionDigits: 2 });
+      const perKm = active.distanceKm > 0 ? `${fmt2(net / active.distanceKm)} km` : '—';
+
+      document.getElementById('iceRankBadge').textContent = `#${rank}`;
+      document.getElementById('iceNetText').textContent = formatMillionsBadge(net);
+      document.getElementById('iceKmText').textContent = `${toFaNum(active.distanceKm)} km`;
+      document.getElementById('iceTimeText').textContent = formatDuration(active.endTs - active.startTs);
+      document.getElementById('iceDriveTimeText').textContent = formatDuration(calcDrivingMs(active));
+      document.getElementById('icePerText').innerHTML = `<div style="display:flex;justify-content:center;direction:ltr;"><span>${perKm}</span></div>`;
+      iceOverlay.classList.add('show');
+    });
+
+    const expModal = document.getElementById('expenseModal');
+    function openExpenseModal(target) {
+      modalTarget = target;
+      document.getElementById('expenseTarget').value = target;
+      document.getElementById('expenseModalTitle').textContent = target === 'service' ? 'خرج سرویس' : 'ثبت خرج';
+      document.getElementById('expAmountInput').value = '';
+      document.getElementById('expTitleInput').value = '';
+      initJalaliPicker(todayISO());
+      const cats = getCatsForTarget(target);
+      if (!getSelectedCatForTarget(target) && cats[0]) setSelectedCatForTarget(target, cats[0].id);
+      document.getElementById('newCatBox').classList.toggle('open', cats.length === 0);
+      document.getElementById('newCatInput').value = '';
+      renderCatSelector();
+      expModal.classList.add('open');
+    }
+
+    function renderCatSelector() {
+      const cats = getCatsForTarget(modalTarget);
+      const sel = getSelectedCatForTarget(modalTarget);
+      const el = document.getElementById('expCatSelector');
+      el.innerHTML = '';
+      cats.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cat-btn' + (sel === c.id ? ' selected' : '');
+        b.textContent = c.id;
+        b.onclick = () => { setSelectedCatForTarget(modalTarget, c.id); document.getElementById('newCatBox').classList.remove('open'); renderCatSelector(); };
+        el.appendChild(b);
+      });
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'cat-btn add-new';
+      addBtn.textContent = '+ نوع جدید';
+      addBtn.onclick = () => {
+        const box = document.getElementById('newCatBox');
+        box.classList.toggle('open');
+        if (box.classList.contains('open')) document.getElementById('newCatInput').focus();
+      };
+      el.appendChild(addBtn);
+    }
+
+    document.getElementById('saveNewCatBtn').onclick = () => {
+      const input = document.getElementById('newCatInput');
+      const name = input.value.trim();
+      if (!name) return;
+      const cats = getCatsForTarget(modalTarget);
+      if (!cats.some(c => c.id === name)) {
+        cats.push({ id: name, color: PALETTE[cats.length % PALETTE.length] });
+        saveAll();
+      }
+      setSelectedCatForTarget(modalTarget, name);
+      input.value = '';
+      document.getElementById('newCatBox').classList.remove('open');
+      renderCatSelector();
+    };
+
+    document.getElementById('cancelExpenseBtn').onclick = () => expModal.classList.remove('open');
+
+    document.getElementById('expenseForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const target = document.getElementById('expenseTarget').value;
+      const amount = Number(document.getElementById('expAmountInput').value.replace(/[^\d]/g, ''));
+      const title = document.getElementById('expTitleInput').value.trim();
+      const date = jalaliToISO(Number(ySel.value), Number(mSel.value), Number(dSel.value));
+      const pendingCat = document.getElementById('newCatInput').value.trim();
+      const cats = getCatsForTarget(target);
+      if (pendingCat && !cats.some(c => c.id === pendingCat)) {
+        cats.push({ id: pendingCat, color: PALETTE[cats.length % PALETTE.length] });
+        setSelectedCatForTarget(target, pendingCat);
+      }
+      if (!amount || !title || !date) return;
+
+      const entry = { id: Date.now(), amount, title, date, category: getSelectedCatForTarget(target), ts: Date.now() };
+      if (target === 'service') {
+        const active = services.find(s => s.status === 'active');
+        if (active) active.expenses.push(entry);
+      } else {
+        expenses.push(entry);
+      }
+      saveAll();
+      expModal.classList.remove('open');
+      if (target === 'service') renderServiceTab();
+      else renderExpenseTab();
+    });
+
+    function renderChips(elId, cats, activeVal, onSelect) {
+      const el = document.getElementById(elId);
+      el.innerHTML = '';
+      if (cats.length === 0) return;
+      ['همه', ...cats.map(c => c.id)].forEach(name => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (activeVal === name ? ' active' : '');
+        b.textContent = name;
+        b.onclick = () => onSelect(name);
+        el.appendChild(b);
+      });
+    }
+
+    function renderExpenseTab() {
+      const t = todayISO();
+      const tj = isoToJalali(t);
+      const sat = getSaturdayStart(t);
+      const fri = new Date(sat); fri.setDate(sat.getDate() + 6); fri.setHours(23, 59, 59, 999);
+
+      let sumToday = 0, sumWeek = 0, sumMonth = 0;
+      expenses.forEach(e => {
+        const [y, m, d] = e.date.split('-').map(Number);
+        const dt = new Date(y, m - 1, d, 12, 0, 0);
+        const ej = isoToJalali(e.date);
+        if (e.date === t) sumToday += e.amount;
+        if (dt >= sat && dt <= fri) sumWeek += e.amount;
+        if (ej.jy === tj.jy && ej.jm === tj.jm) sumMonth += e.amount;
+      });
+
+      document.getElementById('expToday').textContent = toFaNum(sumToday);
+      document.getElementById('expWeek').textContent = toFaNum(sumWeek);
+      document.getElementById('expMonth').textContent = toFaNum(sumMonth);
+
+      renderChips('expCatFilter', expenseCats, expFilter, (v) => { expFilter = v; renderExpenseTab(); });
+
+      const filtered = expenses
+        .filter(e => expFilter === 'همه' || e.category === expFilter)
+        .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+
+      const list = document.getElementById('expenseList');
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <h3 style="color:var(--text);margin:0 0 8px;">خالی</h3>
+            <button class="btn-primary" id="addStandaloneExpBtn" style="max-width:220px;margin:10px auto 0;">+ ثبت خرج</button>
+          </div>`;
+        const btn = document.getElementById('addStandaloneExpBtn');
+        if (btn) btn.onclick = () => openExpenseModal('standalone');
+        return;
+      }
+
+      const groups = {};
+      filtered.forEach(e => { (groups[e.date] = groups[e.date] || []).push(e); });
+
+      let html = `<button class="btn-primary" id="addStandaloneExpTopBtn" style="margin-bottom:12px;">+ ثبت خرج</button>`;
+      Object.keys(groups).forEach(date => {
+        const total = groups[date].reduce((a, b) => a + b.amount, 0);
+        html += `<div class="date-group-title"><span>${formatFaDate(date)}</span><span>${toFaNum(total)}</span></div>`;
+        groups[date].forEach(item => {
+          html += `
+            <div class="expense-item">
+              <div class="expense-left">
+                <div class="cat-dot" style="background:${getColor('standalone', item.category)}"></div>
+                <div>
+                  <div class="expense-title">${escapeHtml(item.title)}</div>
+                  <div class="expense-meta">${escapeHtml(item.category || '')}</div>
+                </div>
+              </div>
+              <div class="expense-right">
+                <div class="expense-amount">${toFaNum(item.amount)}</div>
+                <button class="btn-mini delete" data-del-exp="${item.id}">حذف</button>
+              </div>
+            </div>`;
+        });
+      });
+      list.innerHTML = html;
+      document.getElementById('addStandaloneExpTopBtn').onclick = () => openExpenseModal('standalone');
+      list.querySelectorAll('[data-del-exp]').forEach(b => {
+        b.onclick = () => {
+          const id = Number(b.dataset.delExp);
+          expenses = expenses.filter(x => x.id !== id);
+          saveAll();
+          renderExpenseTab();
+        };
+      });
+    }
+
+    document.querySelectorAll('#analyticsModeSeg button').forEach(btn => {
+      btn.onclick = () => {
+        analyticsMode = btn.dataset.mode;
+        document.querySelectorAll('#analyticsModeSeg button').forEach(b => b.classList.toggle('active', b === btn));
+        renderAnalyticsTab();
+      };
+    });
+
+    function drawLineChart(container, tooltipEl, ptsRaw, color = '#7dd3fc') {
+      if (!ptsRaw.length) {
+        container.innerHTML = `<div class="empty-state" style="padding:20px;">خالی</div>`;
+        tooltipEl.textContent = '';
+        return;
+      }
+      const stepW = ptsRaw.length > 14 ? 58 : 74;
+      const w = Math.max(330, ptsRaw.length * stepW);
+      const h = 216;
+      const padL = 26, padR = 26, padT = 26, padB = 38;
+      const vals = ptsRaw.map(p => p.value);
+      const maxV = Math.max(...vals, 0);
+      const minV = Math.min(...vals, 0);
+      const span = Math.max(maxV - minV, 1);
+
+      const pts = ptsRaw.map((p, i) => {
+        const x = ptsRaw.length === 1 ? w / 2 : padL + (i * (w - padL - padR)) / (ptsRaw.length - 1);
+        const y = h - padB - (((p.value - minV) / span) * (h - padT - padB));
+        return { ...p, x, y };
+      });
+
+      const zeroY = h - padB - (((0 - minV) / span) * (h - padT - padB));
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const dots = pts.map((p, idx) => `
+        <g class="pt-node" data-idx="${idx}" style="cursor:pointer">
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="13" fill="transparent" />
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.5" fill="${color}" stroke="#071324" stroke-width="2" />
+          <text x="${p.x.toFixed(1)}" y="${h - 11}" text-anchor="middle" fill="#93b4d1" font-size="10.5" font-family="Vazirmatn">${p.label}</text>
+        </g>
+      `).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" width="100%" style="min-width:${w}px;display:block;">
+          <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${w - padR}" y2="${zeroY.toFixed(1)}" stroke="rgba(125,211,252,0.24)" stroke-dasharray="4 4" />
+          ${pts.length > 1 ? `<path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />` : ''}
+          ${dots}
+        </svg>
+      `;
+
+      container.querySelectorAll('.pt-node').forEach(n => {
+        n.onclick = () => {
+          const p = pts[Number(n.dataset.idx)];
+          tooltipEl.textContent = p.tip;
+        };
+      });
+      tooltipEl.textContent = 'روی هر نقطه بزنید';
+    }
+
+    function renderBreakdownBox(elId, cats, items) {
+      const bd = document.getElementById(elId);
+      const total = items.reduce((a, b) => a + b.amount, 0);
+      if (cats.length === 0) {
+        bd.innerHTML = `<div style="font-size:0.82rem;color:var(--muted);">خالی</div>`;
+        return;
+      }
+      bd.innerHTML = cats.map(cat => {
+        const sum = items.filter(e => e.category === cat.id).reduce((a, b) => a + b.amount, 0);
+        const pct = total > 0 ? Math.round((sum / total) * 100) : 0;
+        return `
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>${escapeHtml(cat.id)} ${toFaNum(pct)}٪</span>
+              <span>${toFaNum(sum)}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${cat.color};"></div></div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderAnalyticsTab() {
+      const closed = services.filter(s => s.status === 'closed').sort((a, b) => a.startTs - b.startTs);
+      const serviceNet = closed.reduce((a, s) => a + calcServiceNet(s), 0);
+      const standaloneExp = expenses.reduce((a, e) => a + e.amount, 0);
+      const overallNet = serviceNet - standaloneExp;
+
+      document.getElementById('totalServiceNet').textContent = formatMillionsBadge(serviceNet);
+      document.getElementById('totalStandaloneExp').textContent = formatMillionsBadge(standaloneExp);
+      document.getElementById('totalOverallNet').textContent = formatMillionsBadge(overallNet);
+
+      const svcPts = closed.map((s, i) => {
+        const net = calcServiceNet(s);
+        return {
+          label: `#${toFaNum(i + 1)}`,
+          value: net,
+          tip: `#${toFaNum(i + 1)}: ${formatMillionsBadge(net)}`
+        };
+      });
+      drawLineChart(document.getElementById('serviceSeriesChartBox'), document.getElementById('serviceSeriesTooltip'), svcPts, '#38bdf8');
+
+      const monthMap = {};
+      closed.forEach(s => {
+        const dom = getDominantServiceMonth(s);
+        if (!monthMap[dom.key]) monthMap[dom.key] = { jy: dom.jy, jm: dom.jm, items: [], durationMs: 0, drivingMs: 0, income: 0, expense: 0, distanceKm: 0 };
+        monthMap[dom.key].items.push(s);
+        monthMap[dom.key].durationMs += Math.max(0, (s.endTs || s.startTs) - s.startTs);
+        monthMap[dom.key].drivingMs += calcDrivingMs(s);
+        monthMap[dom.key].income += (s.incomes || []).reduce((a, b) => a + b.amount, 0);
+        monthMap[dom.key].expense += (s.expenses || []).reduce((a, b) => a + b.amount, 0);
+        monthMap[dom.key].distanceKm += (s.distanceKm || 0);
+      });
+
+      const monthKeys = Object.keys(monthMap).sort().reverse();
+      const mBtns = document.getElementById('serviceMonthButtons');
+      const mDetail = document.getElementById('serviceMonthDetail');
+
+      if (monthKeys.length === 0) {
+        mBtns.innerHTML = '';
+        mDetail.textContent = 'خالی';
+      } else {
+        if (!selectedMonthKey || !monthMap[selectedMonthKey]) selectedMonthKey = monthKeys[0];
+        mBtns.innerHTML = monthKeys.map(k => {
+          const m = monthMap[k];
+          return `<button class="month-btn ${k === selectedMonthKey ? 'active' : ''}" data-m="${k}">${PERSIAN_MONTHS[m.jm]} ${toFaNum(m.jy)}</button>`;
+        }).join('');
+        mBtns.querySelectorAll('[data-m]').forEach(b => {
+          b.onclick = () => { selectedMonthKey = b.dataset.m; renderAnalyticsTab(); };
+        });
+        const cur = monthMap[selectedMonthKey];
+        const netM = cur.income - cur.expense;
+        mDetail.innerHTML = `
+          <div>تعداد: ${toFaNum(cur.items.length)}</div>
+          <div>درآمد: ${toFaNum(cur.income)}</div>
+          <div>خرج: ${toFaNum(cur.expense)}</div>
+          <div>برآیند: ${formatMillionsBadge(netM)}</div>
+          <div>مدت کل: ${formatDuration(cur.durationMs)}</div>
+          <div>مدت حرکت: ${formatDuration(cur.drivingMs)}</div>
+          <div>کیلومتر: ${toFaNum(cur.distanceKm)} km</div>
+        `;
+      }
+
+      renderChips('analyticsCatFilter', expenseCats, analyticsFilter, (v) => { analyticsFilter = v; renderAnalyticsTab(); });
+
+      const seriesMap = {};
+      if (analyticsMode === 'services' || analyticsMode === 'overall') {
+        closed.forEach(s => {
+          const dom = getDominantServiceMonth(s);
+          seriesMap[dom.key] = (seriesMap[dom.key] || 0) + calcServiceNet(s);
+        });
+      }
+      if (analyticsMode === 'expenses') {
+        expenses
+          .filter(e => analyticsFilter === 'همه' || e.category === analyticsFilter)
+          .forEach(e => {
+            const j = isoToJalali(e.date);
+            const k = `${j.jy}-${String(j.jm).padStart(2, '0')}`;
+            seriesMap[k] = (seriesMap[k] || 0) + e.amount;
+          });
+      }
+      if (analyticsMode === 'overall') {
+        expenses.forEach(e => {
+          const j = isoToJalali(e.date);
+          const k = `${j.jy}-${String(j.jm).padStart(2, '0')}`;
+          seriesMap[k] = (seriesMap[k] || 0) - e.amount;
+        });
+      }
+
+      const keys = Object.keys(seriesMap).sort();
+      const monthPts = keys.map(k => {
+        const [jy, jm] = k.split('-').map(Number);
+        return {
+          label: `${PERSIAN_MONTHS[jm]} ${toFaNum(jy).slice(-2)}`,
+          value: seriesMap[k],
+          tip: `${PERSIAN_MONTHS[jm]}: ${formatMillionsBadge(seriesMap[k])}`
+        };
+      });
+      drawLineChart(document.getElementById('lineChartBox'), document.getElementById('chartTooltip'), monthPts, '#7dd3fc');
+
+      const serviceExpAll = services.flatMap(s => s.expenses || []);
+      renderBreakdownBox('serviceCatBreakdown', serviceCats, serviceExpAll);
+      renderBreakdownBox('standaloneCatBreakdown', expenseCats, expenses);
+    }
+
+    renderServiceTab();
+  </script>
+</body>
+</html>
